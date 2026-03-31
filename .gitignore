@@ -1,0 +1,21 @@
+# Real VPN credentials — NEVER commit
+secrets/vpn_auth.txt
+
+# Environment files
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

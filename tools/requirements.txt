@@ -1,0 +1,9 @@
+# tools/requirements.txt
+# Provisioner script dependencies
+# The script uses only the Python standard library (>=3.8), so no
+# third-party packages are required for the core tool.
+
+# ── Optional / development ──────────────────────────────────────────────────
+# Uncomment if you want to run the linter or formatter:
+# ruff>=0.4.0
+# black>=24.0.0
