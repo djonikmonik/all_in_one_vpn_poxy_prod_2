@@ -1,0 +1,22 @@
+[package]
+name = "vpn-proxy-desktop"
+version = "1.0.0"
+description = "VPN Proxy Desktop App"
+authors = ["VPN Proxy Team"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.6", features = ["system-tray", "shell-open"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+keyring = "2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winreg = "0.52"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
