@@ -104,7 +104,7 @@ async def create_payment(
         user_id=current_user.id,
         plan_id=plan.id,
         provider=body.provider,
-        amount=plan.price_usd,
+        amount_usd=plan.price_usd,
         status="pending",
         checkout_url=checkout_url,
     )

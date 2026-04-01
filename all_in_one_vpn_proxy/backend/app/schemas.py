@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from datetime import datetime
 from typing import Optional
 
@@ -18,11 +19,10 @@ class LoginRequest(BaseModel):
 
 class ServerOut(BaseModel):
     id: int
-    hostname: str
-    ip_address: Optional[str]
+    service_name: str
+    location: str
+    host: str
     port: int
-    country: Optional[str]
-    city: Optional[str]
-    is_online: bool
+    is_active: bool
 
     model_config = {"from_attributes": True}

@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import Boolean, Column, DateTime, Float, Integer, String, ForeignKey, Text
+from sqlalchemy import BigInteger, Boolean, Column, DateTime, Integer, Numeric, String, ForeignKey, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import DeclarativeBase, relationship
 
@@ -47,7 +47,7 @@ class SubscriptionPlan(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(100), unique=True, nullable=False)
-    price_usd = Column(Float, nullable=False)
+    price_usd = Column(Numeric(10, 2), nullable=False)
     duration_days = Column(Integer, nullable=False)
 
     payments = relationship("Payment", back_populates="plan", lazy="select")
@@ -60,7 +60,7 @@ class Payment(Base):
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
     plan_id = Column(Integer, ForeignKey("subscription_plans.id"), nullable=True)
     provider = Column(String(50), nullable=False)   # "stripe" | "cryptomus"
-    amount = Column(Float, nullable=False)
+    amount_usd = Column(Numeric(10, 2), nullable=False)
     status = Column(String(50), default="pending", nullable=False)
     checkout_url = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
@@ -75,8 +75,8 @@ class NodeStats(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     server_id = Column(Integer, ForeignKey("vpn_servers.id"), nullable=False)
     active_sessions = Column(Integer, default=0)
-    bytes_in = Column(Integer, default=0)
-    bytes_out = Column(Integer, default=0)
+    bytes_in = Column(BigInteger, default=0)
+    bytes_out = Column(BigInteger, default=0)
     recorded_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     server = relationship("VpnServer", back_populates="stats")

@@ -127,7 +127,7 @@ async def get_stats(db: AsyncSession = Depends(get_db), _: User = Depends(requir
     revenue = (
         await db.execute(
             func.coalesce(
-                func.sum(Payment.amount).select().where(Payment.status == "paid"), 0.0
+                func.sum(Payment.amount_usd).select().where(Payment.status == "paid"), 0.0
             )
         )
     ).scalar() or 0.0

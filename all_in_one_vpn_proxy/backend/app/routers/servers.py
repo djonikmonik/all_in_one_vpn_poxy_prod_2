@@ -42,5 +42,5 @@ async def list_servers(
     _: str = Depends(_verify_token),
     session: AsyncSession = Depends(get_session),
 ) -> List[Server]:
-    result = await session.execute(select(Server).where(Server.is_online == True))
+    result = await session.execute(select(Server).where(Server.is_active == True))
     return result.scalars().all()
